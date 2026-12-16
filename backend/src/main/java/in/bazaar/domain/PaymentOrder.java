@@ -1,0 +1,4 @@
+package in.bazaar.domain;
+import jakarta.persistence.*;import java.time.Instant;
+@Entity @Table(name="payment_orders",indexes={@Index(name="idx_payment_owner",columnList="ownerEmail,createdAt")})
+public class PaymentOrder { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id; @Column(nullable=false,unique=true,length=80) public String orderReference; @Column(nullable=false,length=190) public String ownerEmail; @Column(nullable=false,length=100) public String providerOrderId; @Column(length=100) public String providerPaymentId; @Column(nullable=false) public Long amountPaise; @Column(nullable=false,length=3) public String currency="INR"; @Column(nullable=false,length=24) public String status="CREATED"; public Instant createdAt=Instant.now(); public Instant updatedAt=Instant.now(); public PaymentOrder(){} }

@@ -1,0 +1,1 @@
+package in.bazaar.repo;import in.bazaar.domain.Offer;import org.springframework.data.jpa.repository.JpaRepository;import java.util.*;public interface OfferRepository extends JpaRepository<Offer,Long>{List<Offer> findByBuyerIdOrSellerIdOrderByCreatedAtDesc(Long b,Long s);}

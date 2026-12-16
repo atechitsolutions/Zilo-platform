@@ -1,0 +1,1 @@
+package in.bazaar.repo;import in.bazaar.domain.MarketplaceReport;import org.springframework.data.jpa.repository.JpaRepository;public interface ReportRepository extends JpaRepository<MarketplaceReport,Long>{long countByStatus(String status);}

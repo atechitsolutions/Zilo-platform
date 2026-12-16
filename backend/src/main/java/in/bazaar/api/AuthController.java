@@ -1,0 +1,8 @@
+package in.bazaar.api;
+import in.bazaar.domain.User;import in.bazaar.repo.UserRepository;import in.bazaar.security.JwtService;import jakarta.validation.Valid;import jakarta.validation.constraints.*;import org.springframework.security.crypto.password.PasswordEncoder;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/v1/auth") public class AuthController {private final UserRepository users;private final PasswordEncoder encoder;private final JwtService jwt;public AuthController(UserRepository u,PasswordEncoder e,JwtService j){users=u;encoder=e;jwt=j;}
+ public record Register(@NotBlank String name,@Email @NotBlank String email,@Size(min=8) String password){} public record Login(@Email String email,@NotBlank String password){}
+ @PostMapping("/register") public Map<String,Object> register(@Valid @RequestBody Register r){if(users.existsByEmail(r.email().toLowerCase()))throw new IllegalArgumentException("Email is already registered");User u=new User(r.name().trim(),r.email().toLowerCase(),encoder.encode(r.password()));users.save(u);return token(u);}
+ @PostMapping("/login") public Map<String,Object> login(@RequestBody Login r){User u=users.findByEmail(r.email().toLowerCase()).orElseThrow(()->new IllegalArgumentException("Invalid email or password"));if(!encoder.matches(r.password(),u.password))throw new IllegalArgumentException("Invalid email or password");return token(u);}
+ private Map<String,Object> token(User u){return Map.of("accessToken",jwt.generate(u.email,u.role),"user",Map.of("id",u.id,"name",u.name,"email",u.email,"role",u.role));}
+}
