@@ -50,7 +50,7 @@ public class Listing {
     public boolean negotiable = true;
 
     @Column(length = 50)
-    public String listingType = "SALE"; // SALE, RENT, EXCHANGE
+    public String listingType = "SALE";
 
     @Column(name = "category_id")
     public Long categoryId;
@@ -68,7 +68,7 @@ public class Listing {
     public boolean urgent = false;
 
     @Column(name = "view_count")
-    public long viewCount = 0;
+    public long views = 0;
 
     @Column(name = "favorite_count")
     public long favoriteCount = 0;
@@ -89,4 +89,51 @@ public class Listing {
     public ListingLocation location;
 
     public Listing() {}
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+    public BigDecimal getPrice() { return price; }
+    public void setPrice(BigDecimal price) { this.price = price; }
+    public String getCity() { return city; }
+    public void setCity(String city) { this.city = city; }
+    public String getState() { return state; }
+    public void setState(String state) { this.state = state; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    public String getConditionLabel() { return conditionLabel; }
+    public void setConditionLabel(String conditionLabel) { this.conditionLabel = conditionLabel; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+    public boolean isNegotiable() { return negotiable; }
+    public void setNegotiable(boolean negotiable) { this.negotiable = negotiable; }
+    public String getListingType() { return listingType; }
+    public void setListingType(String listingType) { this.listingType = listingType; }
+    public Long getCategoryId() { return categoryId; }
+    public void setCategoryId(Long categoryId) { this.categoryId = categoryId; }
+    public Long getSubcategoryId() { return subcategoryId; }
+    public void setSubcategoryId(Long subcategoryId) { this.subcategoryId = subcategoryId; }
+    public Long getSellerId() { return sellerId; }
+    public void setSellerId(Long sellerId) { this.sellerId = sellerId; }
+    public boolean isFeatured() { return featured; }
+    public void setFeatured(boolean featured) { this.featured = featured; }
+    public boolean isUrgent() { return urgent; }
+    public void setUrgent(boolean urgent) { this.urgent = urgent; }
+    public long getViews() { return views; }
+    public void setViews(long views) { this.views = views; }
+    public long getFavoriteCount() { return favoriteCount; }
+    public void setFavoriteCount(long favoriteCount) { this.favoriteCount = favoriteCount; }
+    public Instant getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+    public Instant getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
+    public Instant getExpiresAt() { return expiresAt; }
+    public void setExpiresAt(Instant expiresAt) { this.expiresAt = expiresAt; }
+    public List<ListingImage> getImages() { return images; }
+    public void setImages(List<ListingImage> images) { this.images = images; }
+    public ListingLocation getLocation() { return location; }
+    public void setLocation(ListingLocation location) { this.location = location; }
 }

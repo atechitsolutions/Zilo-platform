@@ -6,7 +6,7 @@ import java.time.Instant;
 @Entity
 @Table(name = "listing_reviews", indexes = {
     @Index(name = "idx_review_seller", columnList = "sellerUserId,status,createdAt"),
-    @Index(name = "uq_review_transaction", columnList = {"transactionReference","reviewerUserId"}, unique = true)
+    @Index(name = "uq_review_transaction", columnList = "transactionReference,reviewerUserId", unique = true)
 })
 public class Review {
     @Id

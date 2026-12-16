@@ -27,6 +27,7 @@ services:
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-bazaar}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-bazaar_local}
       APP_JWT_SECRET: ${JWT_SECRET:-local_only_change_this_secret_please_123456789}
+      APP_DEMO_DATA_ENABLED: ${DEMO_DATA_ENABLED:-true}
       APP_AI_URL: http://ai-service:8000
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
       RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}

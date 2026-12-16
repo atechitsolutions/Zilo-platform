@@ -1,7 +1,5 @@
 server:
   port: 8080
-  servlet:
-    context-path: /api
 
 spring:
   application:
@@ -53,6 +51,8 @@ spring:
     default-property-inclusion: non_null
 
 app:
+  demo-data:
+    enabled: ${DEMO_DATA_ENABLED:true}
   jwt-secret: ${APP_JWT_SECRET:local_only_change_this_secret_please_1234567890123456}
   jwt-expiration-ms: 86400000
   refresh-token-expiration-ms: 604800000

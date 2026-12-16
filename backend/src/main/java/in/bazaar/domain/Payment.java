@@ -7,7 +7,7 @@ import java.time.Instant;
 @Entity
 @Table(name = "payments", indexes = {
     @Index(name = "idx_payment_user", columnList = "userId,createdAt"),
-    @Index(name = "idx_payment_provider", columnList = {"provider","providerPaymentId"}),
+    @Index(name = "idx_payment_provider", columnList = "provider,providerPaymentId"),
     @Index(name = "uq_order_reference", columnList = "orderReference", unique = true)
 })
 public class Payment {

@@ -11,6 +11,10 @@ Bazaar is an original OLX-inspired marketplace codebase using React + TypeScript
 5. Open `http://localhost:5173`.
 6. API base: `http://localhost:8080/api/v1`; Swagger UI: `http://localhost:8080/swagger-ui/index.html`; AI health: `http://localhost:8000/health`.
 
+### Local sample inventory
+
+The local backend inserts eight clearly fictional marketplace listings once, into the real MySQL database, for browsing and manual flow checks. The cards use illustrative stock photos. Sign in as `demo@bazaar.local` with password `DemoBazaar!2026` to try seller actions. These are sample records, not real seller advertisements. Set `DEMO_DATA_ENABLED=false` in `.env` before starting if you do not want them. Disable demo data for any shared or production deployment. The seeder does not overwrite listings or recreate the inventory after it has been removed.
+
 The MySQL container runs `database/init.sql` and the additive workflow DDL in `database/marketplace-extensions.sql` on first initialisation. Existing persistent volumes are not reinitialised automatically. Hibernate `ddl-auto=update` is retained for local development; replace it with reviewed Flyway migrations and `validate` before production.
 
 ## Core implemented paths

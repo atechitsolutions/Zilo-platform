@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/demolistings.ts","./src/main.tsx","./src/vite-env.d.ts","./src/components/sitefooter.tsx","./src/pages/comparepage.tsx","./src/pages/homepage.tsx","./src/pages/infopage.tsx","./src/pages/listingdetailpage.tsx","./src/pages/markethomepage.tsx","./src/pages/offerspage.tsx","./src/pages/sellerprofilepage.tsx"],"version":"5.7.3"}

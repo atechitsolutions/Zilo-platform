@@ -5,7 +5,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "listing_media", indexes = {
-    @Index(name = "idx_listing_media", columnList = {"listing_id","sort_order"})
+    @Index(name = "idx_listing_media", columnList = "listing_id,sort_order")
 })
 public class ListingImage {
     public enum MediaType { IMAGE, VIDEO, THUMBNAIL, SEQ_360 }

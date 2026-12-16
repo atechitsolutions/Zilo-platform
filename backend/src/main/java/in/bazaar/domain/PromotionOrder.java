@@ -6,7 +6,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "promotion_orders", indexes = {
-    @Index(name = "idx_promotion_listing", columnList = {"listingId","status","endsAt"})
+    @Index(name = "idx_promotion_listing", columnList = "listingId,status,endsAt")
 })
 public class PromotionOrder {
     public enum Status { CREATED, ACTIVE, EXPIRED, CANCELLED, REFUNDED }

@@ -6,7 +6,7 @@ import java.time.Instant;
 @Entity
 @Table(name = "category_attributes", indexes = {
     @Index(name = "idx_attribute_category", columnList = "category_id"),
-    @Index(name = "uq_category_attribute", columnList = {"category_id","attribute_key"}, unique = true)
+    @Index(name = "uq_category_attribute", columnList = "category_id,attribute_key", unique = true)
 })
 public class CategoryAttribute {
     public enum InputType { TEXT, NUMBER, BOOLEAN, SELECT, DATE }

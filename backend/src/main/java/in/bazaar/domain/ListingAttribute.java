@@ -5,8 +5,8 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "listing_attributes", indexes = {
-    @Index(name = "uq_listing_attribute", columnList = {"listing_id","attribute_id"}, unique = true),
-    @Index(name = "idx_listing_attr_lookup", columnList = "attribute_id,value_text(100)")
+    @Index(name = "uq_listing_attribute", columnList = "listing_id,attribute_id", unique = true),
+    @Index(name = "idx_listing_attr_lookup", columnList = "attribute_id,value_text")
 })
 public class ListingAttribute {
     @Id
