@@ -19,7 +19,8 @@ public class SearchHistory {
     @Column(length = 500, name = "query_text")
     public String queryText;
 
-    @Column(columnDefinition = "JSON", name = "filters_json")
+    @Lob
+    @Column(name = "filters_json")
     public String filtersJson;
 
     @Column(nullable = false, name = "result_count")

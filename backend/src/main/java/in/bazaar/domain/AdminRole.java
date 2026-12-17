@@ -17,7 +17,7 @@ public class AdminRole {
     @Column(nullable = false, length = 120)
     public String roleName;
 
-    @Column(columnDefinition = "TEXT")
+    @Lob
     public String description;
 
     public AdminRole() {}

@@ -20,7 +20,7 @@ public class SecurityConfig {
  @Bean SecurityFilterChain filterChain(HttpSecurity http, JwtFilter jwt) throws Exception {
   return http.csrf(c->c.disable()).cors(c->{}).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).authorizeHttpRequests(a->a
    .requestMatchers("/api/v1/auth/**","/actuator/health","/swagger-ui/**","/v3/api-docs/**").permitAll()
-   .requestMatchers(HttpMethod.GET,"/api/v1/listings/**","/api/v1/categories/**","/api/v1/sellers/**").permitAll()
+   .requestMatchers(HttpMethod.GET,"/api/v1/listings/**","/api/v1/categories/**","/api/v1/sellers/**","/api/v1/search/**","/api/v1/recommendations/**").permitAll()
    .requestMatchers("/api/v1/admin/**").hasAnyRole("ADMIN","SUPER_ADMIN","MODERATOR")
    .anyRequest().authenticated()).addFilterBefore(jwt,UsernamePasswordAuthenticationFilter.class).build();
  }

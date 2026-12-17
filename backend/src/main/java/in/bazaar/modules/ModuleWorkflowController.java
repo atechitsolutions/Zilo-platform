@@ -76,6 +76,18 @@ public class ModuleWorkflowController {
   if(request!=null&&request.data()!=null){Map<String,Object> payload=decode(row.payloadJson);payload.putAll(request.data());row.payloadJson=encode(payload);}
   row.status=next;row.updatedAt=Instant.now();return view(records.save(row));
  }
+ @DeleteMapping("/{module}/{id}")
+ @ResponseStatus(HttpStatus.NO_CONTENT)
+ public void delete(@PathVariable String module,@PathVariable Long id,Authentication auth){
+  ModuleRecord row=ownedOrAdmin(module,id,auth);
+  if(!row.ownerEmail.equals(auth.getName())) {
+   throw new ResponseStatusException(HttpStatus.FORBIDDEN,"Only the record owner can delete this record");
+  }
+  if(!Set.of("OPEN","DRAFT","REQUESTED","PENDING","ACTIVE").contains(row.status)) {
+   throw new ResponseStatusException(HttpStatus.CONFLICT,"Finalized workflow records cannot be deleted");
+  }
+  records.delete(row);
+ }
  private ModuleRecord ownedOrAdmin(String module,Long id,Authentication auth){checkModule(module);ModuleRecord row=records.findByIdAndModuleName(id,module).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));if(!row.ownerEmail.equals(auth.getName())&&!participants(row).contains(auth.getName().toLowerCase(Locale.ROOT))&&!admin(auth))throw new ResponseStatusException(HttpStatus.FORBIDDEN);return row;}
  private Set<String> participants(ModuleRecord row){Object value=decode(row.payloadJson).get("participantEmails");if(!(value instanceof List<?> list))return Set.of();Set<String> emails=new HashSet<>();for(Object item:list)if(item!=null)emails.add(item.toString().toLowerCase(Locale.ROOT));return emails;}
  private void checkModule(String m){if(!MODULES.contains(m))throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Unknown module");}

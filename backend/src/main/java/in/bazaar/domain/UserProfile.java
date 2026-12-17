@@ -35,10 +35,10 @@ public class UserProfile {
     @Column(length = 100)
     public String state;
 
-    @Column(name = "public_location_lat", precision = 10, scale = 7)
+    @Column(name = "public_location_lat")
     public Double publicLocationLat;
 
-    @Column(name = "public_location_lng", precision = 10, scale = 7)
+    @Column(name = "public_location_lng")
     public Double publicLocationLng;
 
     @Column(name = "created_at")

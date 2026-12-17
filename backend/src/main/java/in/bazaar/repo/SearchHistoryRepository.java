@@ -8,5 +8,6 @@ import java.util.List;
 @Repository
 public interface SearchHistoryRepository extends JpaRepository<SearchHistory, Long> {
     List<SearchHistory> findByUserIdOrderByCreatedAtDesc(Long userId);
+    List<SearchHistory> findTop200ByOrderByCreatedAtDesc();
     void deleteByUserId(Long userId);
 }

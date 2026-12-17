@@ -10,7 +10,7 @@ public class ModuleRecord {
     @Column(nullable=false, length=50) public String moduleName;
     @Column(nullable=false, length=190) public String ownerEmail;
     @Column(nullable=false, length=32) public String status="OPEN";
-    @Lob @Column(nullable=false, columnDefinition="LONGTEXT") public String payloadJson="{}";
+    @Lob @Column(nullable=false) public String payloadJson="{}";
     @Column(nullable=false) public Instant createdAt=Instant.now();
     @Column(nullable=false) public Instant updatedAt=Instant.now();
     public ModuleRecord() {}

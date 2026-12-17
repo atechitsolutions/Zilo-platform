@@ -58,6 +58,33 @@ public class Listing {
     @Column(name = "subcategory_id")
     public Long subcategoryId;
 
+    @Column(length = 120)
+    public String brand;
+
+    @Column(length = 120)
+    public String model;
+
+    @Column
+    public Integer year;
+
+    @Column(length = 30)
+    public String fuelType;
+
+    @Column
+    public Integer kmDriven;
+
+    @Column
+    public Integer ramGb;
+
+    @Column
+    public Integer storageGb;
+
+    @Column
+    public Integer bhk;
+
+    @Column
+    public Double areaSqFt;
+
     @Column(name = "seller_id")
     public Long sellerId;
 

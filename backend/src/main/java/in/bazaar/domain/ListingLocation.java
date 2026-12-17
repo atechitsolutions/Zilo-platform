@@ -11,16 +11,16 @@ public class ListingLocation {
     @Column(name = "listing_id")
     public Long listingId;
 
-    @Column(precision = 10, scale = 7)
+    @Column
     public Double latitude;
 
-    @Column(precision = 10, scale = 7)
+    @Column
     public Double longitude;
 
-    @Column(name = "approximate_latitude", precision = 10, scale = 7)
+    @Column(name = "approximate_latitude")
     public Double approximateLatitude;
 
-    @Column(name = "approximate_longitude", precision = 10, scale = 7)
+    @Column(name = "approximate_longitude")
     public Double approximateLongitude;
 
     @Column(length = 16)

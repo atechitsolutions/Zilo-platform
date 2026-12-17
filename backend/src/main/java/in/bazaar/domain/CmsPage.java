@@ -18,7 +18,7 @@ public class CmsPage {
     @Column(nullable = false, length = 200)
     public String title;
 
-    @Column(columnDefinition = "MEDIUMTEXT")
+    @Lob
     public String body;
 
     @Column(nullable = false, length = 20)
